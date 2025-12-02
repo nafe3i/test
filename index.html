@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <label for="loanamount"> entrer le salaire</label>
+    <input type="text" name="loanamount" id="loanamount" />
+
+    <label for="duration">duration en mois</label>
+    <input type="text" name="duration" id="duration" />
+
+    <label for="salary"
+      >salary <input type="text" name="salary" id="salary"
+    /></label>
+
+    <h2 id="refuser"></h2>
+    <p id="summary"></p>
+
+    <button id=" calcule">calcule</button>
+  </body>
+  <script>
+    const loanamount = document.getElementById("loanamount",value);
+    const duration = document.getElementById("duration",value);
+    const salary = document.getElementById("salary",value);
+    const calcule = document.getElementById("calcule",value);
+    const refu = document.getElementById("refuser",value);
+    const acc = document.getElementById("sammury",value);
+
+    function calcule() {
+      let rate;
+      if (duration <= 12) rate = 0.03;
+      else if (duration <= 36) rate = 0.05;
+      else rate = 0.07;
+
+      console.log(rate);
+      const total = loanamount * (1 + rate);
+      const mensualite = total / duration;
+      const maxMensualite = salary * 0.4;
+
+      if (mensualite>maxMensualite) {
+        refu.innerText="Refusé mensualité trop élevée "+mensualite+" pour un salaire de "+loanamount+".";
+      }
+      else{
+        acc.textContent =  loanamount +"et"+duration+"et"+mensualite;
+      }
+    }
+
+    acc.addEventListener("click",calcule);
+  </script>
+</html>
